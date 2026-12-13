@@ -44,6 +44,10 @@ const config = {
   // may want to replace "en" with "zh-Hans".
   i18n: { defaultLocale: 'id', locales: ['id'] },
 
+  stylesheets: [
+    'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
+  ],
+
   // Enable Docusaurus Faster: https://github.com/facebook/docusaurus/issues/10556
   future: {
     faster: true,
@@ -122,12 +126,6 @@ const config = {
             label: 'Flutter',
             position: 'left'
           },
-
-          {
-            to: '/toram/',
-            label: 'Toram Online',
-            position: 'left'
-          },
           // {
           //   to: '/course',
           //   label: 'Perkuliahan',
@@ -189,11 +187,7 @@ const config = {
             title: 'Komunitas',
             items: [
               {
-                label: 'Facebook Kaesa Toram Online',
-                href: 'https://www.facebook.com/groups/kaesatoramonline'
-              },
-              {
-                label: 'Discord Comunity',
+                label: 'Discord Community',
                 href: 'https://discord.gg/z5GUceqyhB'
               }
             ]
@@ -564,7 +558,7 @@ const config = {
       }
     ],
 
-    // Dokumentasi Toram
+    // Dokumentasi Toram (tetap aktif, tidak ditampilkan di navbar)
     [
       '@docusaurus/plugin-content-docs',
       {

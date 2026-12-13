@@ -121,43 +121,154 @@
 
 :root {
   /* Docusaurus vars */
-  --prism-background-color: #edefff;
-  --ifm-footer-background-color: #fff;
-  --ifm-footer-link-color: #333;
-  --ifm-code-font-size: 95%;
+  --prism-background-color: #f1f5f9;
+  --ifm-footer-background-color: #f8fafc;
+  --ifm-footer-link-color: #334155;
+  --ifm-code-font-size: 92%;
   --ifm-color-primary: #4f46e5;
   --ifm-h1-font-size: 2.5rem;
-  --docusaurus-highlighted-code-line-bg: #0000001a;
-  --ifm-global-shadow-tl: 2px 3px 5px 0 rgba(0, 0, 0, 0.2), 0 2px 4px 0 rgba(0, 0, 0, 0.1);
-  --ifm-font-family-base: Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, system-ui, -apple-system,
-    sans-serif, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol';
-  --menu-link-active: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: #00000012;
+  --ifm-global-shadow-tl: 0 4px 12px 0 rgba(15, 23, 42, 0.08);
+  --ifm-font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+  --menu-link-active: rgba(79, 70, 229, 0.08);
   --ifm-menu-link-padding-vertical: 0.5rem;
-  --docs-fg-base: #030712;
-  --ifm-menu-color-active: var(--docs-fg-base);
+  --docs-fg-base: #0f172a;
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-navbar-background-color: rgba(255, 255, 255, 0.82);
   /* Docsearch color */
-  --docsearch-key-gradient: linear-gradient(-225deg, #d5dbe4, #f8f8f8);
-  --docsearch-key-shadow: inset 0 -2px 0 0 #cdcde6, inset 0 0 1px 1px #fff, 0 1px 2px 1px #1e235a66;
-  --docsearch-muted-color: #969faf;
+  --docsearch-key-gradient: linear-gradient(-225deg, #e2e8f0, #f8fafc);
+  --docsearch-key-shadow: inset 0 -2px 0 0 #cbd5e1, inset 0 0 1px 1px #fff, 0 1px 2px 1px #0f172a1a;
+  --docsearch-muted-color: #64748b;
 }
 
 html[data-theme='dark'] {
   /* Docusaurus color */
-  --prism-background-color: #1d2144;
-  --ifm-background-color: #14102c;
-  --ifm-background-surface-color: #14102c;
-  --ifm-footer-link-color: #dadde1;
+  --prism-background-color: #0f172a;
+  --ifm-background-color: #090d16;
+  --ifm-background-surface-color: #0f172a;
+  --ifm-footer-background-color: #060911;
+  --ifm-footer-link-color: #cbd5e1;
   --ifm-color-primary: #818cf8;
-  --ifm-menu-color-background-active: #ffffff1a;
-  --menu-link-active: rgba(255, 255, 255, 0.1);
+  --ifm-menu-color-background-active: rgba(129, 140, 248, 0.12);
+  --menu-link-active: rgba(129, 140, 248, 0.12);
   --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-navbar-background-color: rgba(9, 13, 22, 0.8);
   /* Docsearch color */
-  --table-of-contents-color: #e8e8e8;
-  --docusaurus-highlighted-code-line-bg: #0000004d;
-  --docsearch-muted-color: #7f8497;
-  --docsearch-key-gradient: linear-gradient(-26.5deg, #565872, #31355b);
-  --docsearch-key-shadow: inset 0 -2px 0 0 #282d55, inset 0 0 1px 1px #51577d, 0 2px 2px 0 #0304094d;
+  --table-of-contents-color: #e2e8f0;
+  --docusaurus-highlighted-code-line-bg: rgba(148, 163, 184, 0.12);
+  --docsearch-muted-color: #94a3b8;
+  --docsearch-key-gradient: linear-gradient(-26.5deg, #1e293b, #0f172a);
+  --docsearch-key-shadow: inset 0 -2px 0 0 #090d16, inset 0 0 1px 1px #334155, 0 2px 2px 0 #0000004d;
+}
+
+/* Modern Glassmorphic Navbar */
+.navbar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid hsl(var(--border) / 0.7);
+  box-shadow: none;
+}
+
+/* Subtle architectural dot grid */
+.bg-architectural-grid {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.2) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-theme='dark'] .bg-architectural-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+/* Illuminated dot grid layer following cursor (Hyperplexed style) */
+.bg-architectural-grid-glow {
+  background-image: radial-gradient(rgba(79, 70, 229, 0.65) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(
+    260px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    260px circle at var(--bg-mouse-x, -999px) var(--bg-mouse-y, -999px),
+    #000 0%,
+    transparent 100%
+  );
+}
+
+html[data-theme='dark'] .bg-architectural-grid-glow {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.8) 1.5px, transparent 1.5px);
+}
+
+/* Hyperplexed-style mouse-tracking spotlight cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before,
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Subtle inner surface light */
+.spotlight-card::before {
+  background: radial-gradient(
+    260px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(79, 70, 229, 0.05),
+    transparent 65%
+  );
+  z-index: 1;
+}
+
+html[data-theme='dark'] .spotlight-card::before {
+  background: radial-gradient(
+    260px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(255, 255, 255, 0.055),
+    transparent 65%
+  );
+}
+
+/* Crisp radial border highlight */
+.spotlight-card::after {
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(79, 70, 229, 0.45),
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 3;
+}
+
+html[data-theme='dark'] .spotlight-card::after {
+  background: radial-gradient(
+    220px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(165, 180, 252, 0.45),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
 }
 
 @utility blog-tags {

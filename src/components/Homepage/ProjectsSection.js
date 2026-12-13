@@ -33,31 +33,37 @@ export default function ProjectsSection({ projects }) {
 
   return (
     <section id='projects' className='mb-24 scroll-mt-20'>
-      <div className='mb-8 text-center'>
-        <h2 className='text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white'>
-          Portofolio &amp; Projek Terpilih
-        </h2>
-        <p className='mx-auto mt-2 max-w-xl text-sm text-slate-600 sm:text-base dark:text-slate-400'>
-          Koleksi template starter kit, paket ekstensi, aplikasi klien, dan utilitas open-source.
-        </p>
+      <div className='mb-8'>
+        <div className='flex flex-col gap-4 md:flex-row md:items-end md:justify-between'>
+          <div>
+            <h2 className='text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white'>
+              Portofolio &amp; Projek Terpilih
+            </h2>
+            <p className='mt-1.5 max-w-xl text-sm text-slate-600 sm:text-base dark:text-slate-400'>
+              Koleksi starter kit, paket ekstensi, aplikasi klien, dan utilitas open-source.
+            </p>
+          </div>
+          <div className='font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400'>
+            Menampilkan {filteredProjects.length} dari {projects.length} projek
+          </div>
+        </div>
 
-        {/* Search Bar & Category Controls */}
-        <div className='mt-6 flex flex-col items-center justify-center gap-4'>
-          {/* Search Input */}
-          <div className='relative w-full max-w-md'>
+        {/* Unified Toolbar: Search + Category Filters */}
+        <div className='mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between'>
+          <div className='relative w-full lg:max-w-sm'>
             <FiSearch className='pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400' />
             <input
               type='text'
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder='Cari projek (misal: Flutter, Laravel, Extension)...'
-              className='w-full rounded-xl border border-slate-200/80 bg-white/90 py-2.5 pl-10 pr-10 text-xs shadow-xs transition-colors placeholder:text-slate-400 focus:border-indigo-500 focus:outline-hidden dark:border-slate-800 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-500'
+              placeholder='Cari projek (Flutter, Laravel, CLI...)'
+              className='w-full rounded-xl border border-slate-200/90 bg-white py-2 pl-10 pr-9 text-xs text-slate-900 shadow-2xs transition-colors placeholder:text-slate-400 focus:border-indigo-500 focus:outline-hidden dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500'
             />
             {searchQuery && (
               <button
                 type='button'
                 onClick={() => setSearchQuery('')}
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
+                className='absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
                 title='Hapus pencarian'
               >
                 <FiX className='h-4 w-4' />
@@ -65,8 +71,7 @@ export default function ProjectsSection({ projects }) {
             )}
           </div>
 
-          {/* Category Filter Pills */}
-          <div className='flex flex-wrap justify-center gap-2'>
+          <div className='inline-flex flex-wrap gap-1 rounded-xl border border-slate-200/90 bg-slate-100/90 p-1 dark:border-slate-800 dark:bg-slate-900/90'>
             {PROJECT_CATEGORIES.map((cat) => {
               const isSelected = activeCategory === cat
               return (
@@ -74,10 +79,10 @@ export default function ProjectsSection({ projects }) {
                   key={cat}
                   type='button'
                   onClick={() => setActiveCategory(cat)}
-                  className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                  className={`cursor-pointer appearance-none rounded-lg border-0 px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 active:scale-[0.98] ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20 dark:bg-indigo-500'
-                      : 'border border-slate-200 bg-white/80 text-slate-600 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-indigo-500 dark:text-white'
+                      : 'bg-transparent text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-white'
                   }`}
                 >
                   {cat}
@@ -90,7 +95,7 @@ export default function ProjectsSection({ projects }) {
 
       {/* Projects Grid or Empty State */}
       {filteredProjects.length > 0 ? (
-        <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
+        <div className='grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
           {filteredProjects.map((project, idx) => (
             <ProjectCard key={project.title || idx} project={project} />
           ))}
