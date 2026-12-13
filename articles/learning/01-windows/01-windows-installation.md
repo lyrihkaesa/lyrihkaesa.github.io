@@ -1,7 +1,7 @@
 ---
 title: Windows Installation
 authors: lyrihkaesa
-tags: [guide, windows-10]
+tags: [guide, windows-10, windows-11]
 ---
 
 ## PC Information
@@ -12,9 +12,9 @@ tags: [guide, windows-10]
   - ✅ kaesa  
     Nanti path usernya menjadi `kaesa`.
 - Partisi Disk
-  - C: System Windows 10
+  - C: System Windows 11
   - D: Development  
-    Sebaiknya `XAMPP` di taruh dipasang disini. Dan tentunya data file dan folder proyek simpan pada disk ini. Jika `XAMPP` dipasang pada disk `C:` sebaiknya jalankan dalam mode `Run as Administator`.  
+    Data file dan folder proyek simpan pada disk ini (untuk web development saat ini sudah menggunakan Lerd di WSL Ubuntu).  
     Pada disk ini bisa juga digunakan untuk menyimpan file `Google Drive`.
     - `D:\GoogleDrive` : jangan lupa di sembunyikan *hidden*
     - `D:\Projects` : berisi proyek misal
@@ -22,131 +22,26 @@ tags: [guide, windows-10]
       - `D:\Projects\Flutter\kaesa_inventory`
       - `D:\Projects\NextJS\backend_kaesa_inventory`
       - dst.
-    - `D:\Program File` : untuk menyimpan `XAMPP` dan program lainnya yang membutuhkan akses `Run as Administator`.
+    - `D:\Program File` : untuk menyimpan program yang membutuhkan akses khusus atau instalasi terpisah.
   - E: Data  
     Untuk menyimpan file seperti `Anime`, `Music Videos`, `Program`, data dari `Android`, dsb.
   - Pasang perangkat lunak paling sering digunakan
-    - Microsoft Office Home and Student 2019/2021
-    - Direct-X 12
-    - Microsoft C++ dari 2005 sampai 2021/sekarang
-    - Update Driver/Windows Update, terutama driver printer yang sering terlupakan.
-    - Google Drive for Windows
-    - QTTabBar, jika Windows 10, belum menguji windows 11.
-    - Home Dev, khusus Windows 11
+    - Microsoft Office Home 2024
+    - Microsoft Visual C++ Redistributable (2008 - 2022 / v14) & .NET Runtime
+    - Update Driver/Windows Update, terutama driver printer & GPU yang sering terlupakan.
+    - Google Drive Desktop
+    - WSL Ubuntu & [Lerd](https://lerd.sh/id/) untuk web development
     - Setting Browser semua Profile yang dibutuhkan [Kaesa, Utama, Organisasi/Sekolah]
   - Sementara itu dulu...
 
 <!--truncate-->
 
-## Software Microsoft
-- [ ] Windows 10/11
-  - Operating System yang biasanya untuk versi HOME sudah di include langsung saat membeli laptop terbaru.
-  - 2025 Masa berakhirnya windows 10.
+import SearchableTable from '@site/src/components/SearchableTable';
+import { windowsApps } from '@site/src/data/windowsApps';
 
-- [ ] Microsoft Office Home and Student Profesional Plus 2019/2021
-  - Bisa jadi include saat membeli laptop baru.
+## Daftar Aplikasi (Searchable)
 
-## Tools
-- [ ] Revo Uninstaller Pro (Pay)
-- [ ] Internet Download Manager (IDM) (Pay)
-- [ ] Logi Options (Free)
-  - Pasang ini jika memiliki Mouse dari Logitech.
-- [ ] EaseUS Partition Master
-- [ ] MiniTool Partition Wizard
-  - Kegunaan mirip EaseUS Partition Master, untuk partisi HDD.
-- [ ] Epson Driver Printer & Scan
-  - Pasang saat menggunakan printer scanner Epson.
-- [ ] CrystalDiskInfo
-- [ ] CrystalDiskMark
-- [ ] Free File Sync
-- [ ] WingetUI
-- [ ] QTTabBar
-- [ ] FolderSizePortable
-- [ ] FoxitPDFEditor
-- [ ] [CCT Tools](https://github.com/ChrisTitusTech/winutil)
-- [ ] Stirling PDF
-## Software Development Tools
-
-- [ ] Visual Studio Code (Open Source & Free) (IDE)
-- [ ] Android Studio (IDE)
-- [ ] Notepad++
-- [ ] Sparx EA (Enterprice Architecture) (Pay)
-- [ ] Git (Open Source)
-- [ ] Java Development Kit (JDK) (Open Source & Free or Pay)
-- [ ] XAMPP (Open Source)
-  - Sudah digantikan dengan laragon.
-- [ ] Postman
-- [ ] scrcpy (Screen Copy)
-- [ ] ~~Insomnia~~
-    - Alternative dari Postman.
-- [ ] Python
-- [ ] Docker Desktop
-- [ ] S3 Browser
-- [ ] Flutter SDK
-- [ ] Laravel Herd
-  - Aplikasi ini include banyak hal, yaitu:
-    - Nginx (Web Server)
-    - PHP Version Manager
-    - Node Version Manager
-    - MySQL (Tidak ada pada FREE)
-- [ ] Laragon
-  - Pengganti XAMPP
-  - Ini hanya saya fungsikan untuk installasi MySQL atau PostgreSQL, dimana pada Laravel Herd itu berbayar.
-- [ ] NodeJS
-  - Jangan pasang NodeJS Standalone, gunakan Node Version Manager seperti `NVM for Windows`
-- [ ] NVM for Windows
-  - Node Version Manager
-  - Jika anda sudah menggunakan `Laravel Herd` tidak perlu memasang NVM for Windows.
-- [ ] ~~CodeBlocks~~
-  - IDE atau Code Editor yang dipakai saat perkuliahan, saat ini saya pakai Visual Studio Code.
-
-## Browser
-- [ ] [Chrome Offline/Standalone](https://www.google.com/intl/en/chrome/?standalone=1)
-- [ ] Edge
-- [ ] Brave
-
-## Content Creator (Design & Media)
-- [ ] Figma (Free or Pay)
-- [ ] Pichon (Pay)
-- [ ] ~~Adobe (Pay)~~
-  - Saya tidak menggunakan adobe sekarang.
-- [ ] ~~WinX HD Video Converter Deluxe~~
-  - Saya sudah tidak menggunakan ini.
-- [ ] Pot Player
-- [ ] OBS Studio
-- [ ] Equalizer APO
-- [ ] VB Cable
-- [ ] Gif Recorder
-- [ ] Emby Server (Media Server)
-- [ ] Headbreak
-- [ ] Peace
-
-## Productivity
-- [ ] Notion (Free or Pay)
-- [ ] Google Drive Desktop
-- [ ] Obsidian (Open Source & Free)
-- [ ] Mendeley
-
-## Social Media
-- [ ] Discord
-- [ ] WhatsApp
-- [ ] Telegram Desktop
-
-## Game
-- [ ] Dirext X 9/10/11/12
-- [ ] Steam
-- [ ] Epic
-- [ ] Asobimo Launcher (Toram Online)
-- [ ] GDLauncher (Minecraft)
-- [ ] TLauncher (Minecraft)
-## Networking
-- [ ] Cisco Package Tracer
-  - Saya sudah jarang menggunakan ini. Pasang saat dibutuhkan saja atau saat mengajar jaringan.
-- [ ] VirtualBox (Free)
-- [ ] ZeroTier One
-- [ ] TeamViewer
-- [ ] Anidesk
-- [ ] Winbox
+<SearchableTable items={windowsApps} />
 
 ## Other
 
@@ -159,8 +54,8 @@ Untuk pengguna PC Desktop tidak itu tergantung karena itu rakitan dan bukan ORM 
 - Aktivasi Windows
 - Install semua Driver Windows
 	- Windows Update
-- Uninstall Bootloader Windows 10
-- Install Software
+- Uninstall Bloatware Windows
+- Install Software (gunakan tabel di atas atau `winget`)
 
 
 Backup dan Restore Windows: https://www.youtube.com/watch?v=GMOAT0NHjwA
