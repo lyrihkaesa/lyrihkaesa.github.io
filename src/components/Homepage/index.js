@@ -12,7 +12,7 @@ const projects = [
   {
     title: 'Filament Starter Kit',
     desc: 'Starter kit untuk mempercepat pembuatan aplikasi modern berbasis Laravel dan Filament PHP.',
-    tech: ['Laravel', 'Filament v3', 'Livewire', 'Tailwind CSS'],
+    tech: ['Laravel', 'Filament v5', 'Livewire', 'Tailwind CSS'],
     image: '/img/images-dark.webp',
     featured: true,
     category: 'Web & Laravel',
@@ -101,7 +101,7 @@ export default function Home({ homePageBlogMetadata, recentPosts }) {
       title={`${siteConfig.title} - Fullstack Developer & Network Engineer`}
       description='Catatan teknis, dokumentasi, dan portofolio pengembangan web & mobile Kaesa Lyrih.'
     >
-      <main className='relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12'>
+      <main className='relative mx-auto max-w-6xl overflow-x-clip px-4 py-8 sm:px-6 sm:py-12'>
         <AboutSection />
         <TechStack />
         <ProjectsSection projects={projects} />

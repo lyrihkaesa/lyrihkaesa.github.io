@@ -39,7 +39,7 @@ function FilamentMockup() {
         <div className='flex items-center justify-between'>
           <span className='font-semibold text-[10px] text-slate-200'>Admin Overview</span>
           <span className='font-mono text-[7px] rounded bg-emerald-950 text-emerald-400 px-1 py-0.5 border border-emerald-800/60'>
-            v3.x Ready
+            v5.x Ready
           </span>
         </div>
 

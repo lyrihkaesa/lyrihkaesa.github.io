@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import Link from '@docusaurus/Link'
 import {
   FiArrowDown,
@@ -18,7 +18,7 @@ const SNAPSHOT_TABS = [
     label: 'Web',
     cmd: 'stack --focus web',
     rows: [
-      { key: 'framework', val: 'Laravel · Filament v3' },
+      { key: 'framework', val: 'Laravel · Filament v5' },
       { key: 'frontend', val: 'Livewire · Tailwind · Alpine' },
       { key: 'output', val: 'Dashboard, SaaS & REST API' }
     ]
@@ -54,12 +54,14 @@ function handleSpotlightMove(e) {
 export default function AboutSection() {
   const [activeSnapshot, setActiveSnapshot] = useState('web')
   const [isHeroHovered, setIsHeroHovered] = useState(false)
+  const glowRef = useRef(null)
   const currentTab = SNAPSHOT_TABS.find((t) => t.id === activeSnapshot) || SNAPSHOT_TABS[0]
 
   const handleHeroMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--bg-mouse-x', `${e.clientX - rect.left}px`)
-    e.currentTarget.style.setProperty('--bg-mouse-y', `${e.clientY - rect.top}px`)
+    if (!glowRef.current) return
+    const rect = glowRef.current.getBoundingClientRect()
+    glowRef.current.style.setProperty('--bg-mouse-x', `${e.clientX - rect.left}px`)
+    glowRef.current.style.setProperty('--bg-mouse-y', `${e.clientY - rect.top}px`)
   }
 
   return (
@@ -69,15 +71,16 @@ export default function AboutSection() {
       onMouseLeave={() => setIsHeroHovered(false)}
       className='relative mb-24 pt-4 md:pt-8'
     >
-      {/* Subtle architectural dot-grid backdrop with radial fade */}
+      {/* Full-bleed architectural dot-grid backdrop with smooth bottom fade */}
       <div
         aria-hidden='true'
-        className='bg-architectural-grid pointer-events-none absolute -inset-x-6 -top-8 bottom-0 -z-20 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_40%,transparent_100%)]'
+        className='bg-architectural-grid pointer-events-none absolute -top-8 bottom-0 left-1/2 -z-20 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,#000_65%,transparent_100%)] sm:-top-12'
       />
-      {/* Cursor-illuminated dot-grid spotlight layer */}
+      {/* Full-bleed cursor-illuminated dot-grid spotlight layer */}
       <div
+        ref={glowRef}
         aria-hidden='true'
-        className={`bg-architectural-grid-glow pointer-events-none absolute -inset-x-6 -top-8 bottom-0 -z-10 transition-opacity duration-300 ${
+        className={`bg-architectural-grid-glow pointer-events-none absolute -top-8 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 transition-opacity duration-300 sm:-top-12 ${
           isHeroHovered ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -266,7 +269,7 @@ export default function AboutSection() {
               Fullstack Web
             </h3>
             <p className='text-sm leading-relaxed text-slate-600 dark:text-slate-400'>
-              Membangun dashboard, SaaS, dan API modern dengan Laravel, Filament v3, Livewire,
+              Membangun dashboard, SaaS, dan API modern dengan Laravel, Filament v5, Livewire,
               Tailwind CSS, dan AlpineJS.
             </p>
           </div>
